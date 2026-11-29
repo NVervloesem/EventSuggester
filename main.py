@@ -1,4 +1,6 @@
+import os 
 import requests
+
 
 def get_coordinates(city: str):
     """Geocode a city name into latitude and longitude using OpenStreetMap (Nominatim)."""
@@ -114,8 +116,14 @@ def discover_activities(city: str, interest: str, tm_api_key: str = ""):
 if __name__ == "__main__":
     # Example usage:
     # Get a free Ticketmaster key at https://developer.ticketmaster.com/
-    TICKETMASTER_KEY = "YOUR_TICKETMASTER_API_KEY"
     
+    #TICKETMASTER_KEY = "YOUR_TICKETMASTER_API_KEY"
+    TICKETMASTER_KEY = os.environ.get("TICKETMASTER_API_KEY")
+
+    if not TICKETMASTER_KEY:
+        raise RuntimeError("Missing TICKETMASTER_API_KEY environment variable")
+
+
     user_city = input("Enter city (e.g., Antwerp, Brussels, Amsterdam): ")
     user_interest = input("Enter interest (e.g., art, history, music, science): ")
     
